@@ -1,0 +1,18 @@
+
+services:
+  web:
+    build: .
+    container_name: task-manager-container
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      DATABASE_PATH: /data/tasks.db
+
+    volumes:
+      - task-manager-data:/data
+
+volumes:
+  task-manager-data:
+    external: true
